@@ -1,0 +1,49 @@
+<link rel="stylesheet" href="/styles.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">PokéInventory</a>
+      <nav class="nav">
+        <a href="/pokemons">Pokemons</a>
+        <a href="/types">Types</a>
+        <a href="/trainers">Trainers</a>
+      </nav>
+    </div>
+  </header>
+<div class="index-header">
+  <div>
+    <h1><strong>All Types</strong></h1>
+    <span class="muted">— total <%= types.length %></span>
+  </div>
+
+  <a href="/types/new" class="btn btn-primary btn-sm">
+    Create Type
+  </a>
+</div>
+
+<ul class="list">
+  <% types.forEach(t => { %>
+    <li class="list-item">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a class="pokemon-link" href="/types/<%= t.id %>">
+          <strong><%= t.name %></strong>
+        </a>
+      </div>
+
+      <div class="list-actions">
+        <a href="/types/<%= t.id %>/edit" class="btn btn-outline btn-sm">
+          Edit
+        </a>
+      </div>
+    </li>
+  <% }) %>
+
+  <% if (types.length === 0) { %>
+    <li class="list-item">
+      <span class="muted">No types found. Add one using the button above.</span>
+    </li>
+  <% } %>
+</ul>
+
+

@@ -1,0 +1,21 @@
+<%- include('../layout') %>
+<div class="index-header">
+  <h1 class="page-title">Pokémons</h1>
+  <a class="btn btn-primary" href="/pokemons/new">Create Pokémon</a>
+</div>
+<ul class="list pokemons-list">
+  <% pokemons.forEach(p => { %>
+    <li class="list-item">
+      <div>
+        <a class="pokemon-link" href="/pokemons/<%= p.id %>"><strong><%= p.name %></strong></a>
+        <span class="muted">(<%= p.type_name %>)</span>
+        <% if (p.trainer_name) { %>
+          <span class="muted">• Trainer: <%= p.trainer_name %></span>
+        <% } %>
+      </div>
+      <div class="list-actions">
+        <a class="btn btn-sm" href="/pokemons/<%= p.id %>/edit">Edit</a>
+      </div>
+    </li>
+  <% }) %>
+</ul>

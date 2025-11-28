@@ -1,0 +1,31 @@
+<link rel="stylesheet" href="/styles.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">PokéInventory</a>
+      <nav class="nav">
+        <a href="/pokemons">Pokemons</a>
+        <a href="/types">Types</a>
+        <a href="/trainers">Trainers</a>
+      </nav>
+    </div>
+  </header>
+<form method="post"
+      action="<%= trainer ? ('/trainers/' + trainer.id + '?_method=PUT') : '/trainers' %>"
+      class="form-grid"
+      style="max-width: 400px; margin-top: 10px;">
+  <label class="label">
+    <span class="label-text">Name</span>
+    <input class="input" name="name" value="<%= trainer ? trainer.name : '' %>" required>
+  </label>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="muted" style="color:#ff8a8a; font-size:0.9rem; margin-top:-4px;">
+      <%= error %>
+    </div>
+  <% } %>
+  <div class="form-actions">
+    <a href="/trainers" class="btn btn-ghost">Cancel</a>
+    <button type="submit" class="btn btn-primary">Save</button>
+  </div>
+</form>

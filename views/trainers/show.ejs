@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="/styles.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">PokéInventory</a>
+      <nav class="nav">
+        <a href="/pokemons">Pokemons</a>
+        <a href="/types">Types</a>
+        <a href="/trainers">Trainers</a>
+      </nav>
+    </div>
+  </header>
+<div class="index-header">
+  <h2 style="margin:0">Trainer: <%= trainer.name %></h2>
+
+  <form method="post" action="/trainers/<%= trainer.id %>?_method=DELETE">
+    <button class="btn btn-danger btn-sm" type="submit"><strong>Delete Trainer</strong></button>
+  </form>
+</div>
+
+<h3 style="margin-top:24px; margin-bottom:12px;">Pokemons</h3>
+
+<ul class="list">
+  <% pokemons.forEach(p => { %>
+    <li class="list-item">
+      <a href="/pokemons/<%= p.id %>" class="pokemon-link">
+        <strong><%= p.name %></strong>
+      </a>
+    </li>
+  <% }) %>
+
+  <% if (pokemons.length === 0) { %>
+    <li class="list-item">
+      <span class="muted">This trainer has no pokemons.</span>
+    </li>
+  <% } %>
+</ul>

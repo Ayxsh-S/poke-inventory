@@ -1,0 +1,52 @@
+<link rel="stylesheet" href="/styles.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">PokéInventory</a>
+      <nav class="nav">
+        <a href="/pokemons">Pokemons</a>
+        <a href="/types">Types</a>
+        <a href="/trainers">Trainers</a>
+      </nav>
+    </div>
+  </header>
+<div class="index-header">
+  <div>
+    <strong>All Trainers</strong>
+    <span class="muted">— total <%= trainers.length %></span>
+  </div>
+
+  <a href="/trainers/new" class="btn btn-primary btn-sm">Create Trainer</a>
+</div>
+
+<ul class="list" style="margin-top:12px;">
+  <% trainers.forEach(t => { %>
+    <li class="list-item">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;border-radius:8px;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:700">
+          <span style="font-size:0.9rem;color:var(--accent)"><%= (t.name || 'T').charAt(0).toUpperCase() %></span>
+        </div>
+
+        <div>
+          <a class="pokemon-link" href="/trainers/<%= t.id %>">
+            <strong><%= t.name %></strong>
+          </a>
+          <% if (t.city) { %>
+            <div class="muted" style="font-size:0.85rem"><%= t.city %></div>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="list-actions">
+        <a href="/trainers/<%= t.id %>/edit" class="btn btn-outline btn-sm">Edit</a>
+      </div>
+    </li>
+  <% }) %>
+
+  <% if (trainers.length === 0) { %>
+    <li class="list-item">
+      <span class="muted">No trainers found. Create one using the button above.</span>
+    </li>
+  <% } %>
+</ul>

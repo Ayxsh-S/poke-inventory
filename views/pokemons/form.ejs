@@ -1,0 +1,49 @@
+<link rel="stylesheet" href="/styles.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">PokéInventory</a>
+      <nav class="nav">
+        <a href="/pokemons">Pokemons</a>
+        <a href="/types">Types</a>
+        <a href="/trainers">Trainers</a>
+      </nav>
+    </div>
+  </header>
+<h1 class="page-title"><%= pokemon ? 'Edit Pokémon' : 'New Pokémon' %></h1>
+<form class="form-grid" method="post" action="<%= pokemon ? ('/pokemons/' + pokemon.id + '?_method=PUT') : '/pokemons' %>">
+  <label class="label">
+    <span class="label-text">Name</span>
+    <input class="input" name="name" value="<%= pokemon ? pokemon.name : '' %>" required>
+  </label>
+
+  <label class="label">
+    <span class="label-text">Nickname</span>
+    <input class="input" name="nickname" value="<%= pokemon ? pokemon.nickname : '' %>">
+  </label>
+
+  <label class="label">
+    <span class="label-text">Type</span>
+    <select class="select" name="type_id" required>
+      <% types.forEach(function(t) { %>
+        <option value="<%= t.id %>" <%= (pokemon && pokemon.type_id === t.id) ? 'selected' : '' %>><%= t.name %></option>
+      <% }) %>
+    </select>
+  </label>
+
+  <label class="label">
+    <span class="label-text">Trainer (optional)</span>
+    <select class="select" name="trainer_id">
+      <option value="">-- Unassigned --</option>
+      <% trainers.forEach(function(tr) { %>
+        <option value="<%= tr.id %>" <%= (pokemon && pokemon.trainer_id === tr.id) ? 'selected' : '' %>><%= tr.name %></option>
+      <% }) %>
+    </select>
+  </label>
+
+  <div class="form-actions">
+    <a class="btn btn-ghost" href="/pokemons">Cancel</a>
+    <button class="btn btn-primary" type="submit">Save</button>
+  </div>
+</form>

@@ -1,0 +1,37 @@
+<link rel="stylesheet" href="/styles.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">PokéInventory</a>
+      <nav class="nav">
+        <a href="/pokemons">Pokemons</a>
+        <a href="/types">Types</a>
+        <a href="/trainers">Trainers</a>
+      </nav>
+    </div>
+  </header>
+<h1 class="page-title"><%= pokemon.name %></h1>
+<div class="detail-grid">
+  <div>
+    <p><span class="label-text">Nickname:</span> <span class="detail"><%= pokemon.nickname || '—' %></span></p>
+    <p><span class="label-text">Type:</span> <a href="/types/<%= pokemon.type_id %>" class="link"><%= pokemon.type_name %></a></p>
+    <p><span class="label-text">Trainer:</span>
+      <% if (pokemon.trainer_id) { %>
+        <a href="/trainers/<%= pokemon.trainer_id %>" class="link"><%= pokemon.trainer_name %></a>
+      <% } else { %>
+        Unassigned
+      <% } %>
+    </p>
+  </div>
+  <div class="detail-actions">
+    <a class="btn btn-outline" href="/pokemons/<%= pokemon.id %>/edit">Edit</a>
+
+     <form action="/pokemons/<%= pokemon.id %>?_method=DELETE" method="POST" style="display:inline">
+        <button class="btn btn-danger" type="submit" onclick="return confirm('Are you sure you want to delete this pokemon?')">
+            Delete
+        </button>
+   </form>
+  </div>
+</div>
+
